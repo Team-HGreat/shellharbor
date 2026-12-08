@@ -1,0 +1,15 @@
+services:
+  shellharbor:
+    image: ghcr.io/team-hgreat/shellharbor:latest
+    container_name: shellharbor
+    restart: unless-stopped
+    ports:
+      - "8559:8559"                  # https://<server>:8559 (Zertifikatswarnung einmal bestätigen)
+    environment:
+      - SHELLHARBOR_IP=192.168.1.10  # IP deines Servers (kommt ins Zertifikat), optional
+      - SHELLHARBOR_HOST=192.168.1.10   # erster Server-Eintrag (Adresse), optional
+      - SHELLHARBOR_USER=deinname       # erster Server-Eintrag (Benutzer), optional
+      # - SHELLHARBOR_PASSWORD=...      # Anmelde-Passwort (optional); ohne Angabe fragt die Seite beim ersten Aufruf
+    volumes:
+      - ./shellharbor-data:/data     # SSH-Schlüssel, Server, Knöpfe, Passwort – bitte sichern
+      - ./shellharbor-certs:/certs
