@@ -1,0 +1,84 @@
+# HGreat's ShellHarbor
+
+SSH terminal for your server – with one-click buttons for the commands you need all the time.
+User interface in German.
+
+- **Terminal in tabs** – several sessions at once, copy & paste (Ctrl+Shift+C/V, right click)
+- **Shortcut buttons** – system updates (`apt update`, `upgrade`, list, clean up), Docker (containers, stats, logs, restart, disk usage, prune), status (disk space, memory, uptime/load, processes, temperatures, error log), reboot / shutdown
+- **Your own buttons** – any command; `{?Name}` in a command asks for a value on click (safely quoted), optional confirmation before running
+- **SSH key login** – ShellHarbor creates its own ed25519 key and installs it on your server once with your password (the password is never stored)
+- **Host key check** – the server fingerprint is confirmed once and remembered; you get a warning if it ever changes
+- `sudo` asks for your password right in the terminal – nothing is stored
+
+Part of the TuneHarbor family.
+
+- **Windows / Linux app:** download from [Releases](https://github.com/Team-HGreat/shellharbor/releases) – the Windows setup and the Linux AppImage update themselves automatically.
+- **Server / NAS:** run it as a Docker container and use it in the browser on any device in your network (see below).
+
+## Docker
+
+The image is available for **x86-64 (amd64)** and **ARM64** (Raspberry Pi 4/5, many NAS):
+
+```
+ghcr.io/team-hgreat/shellharbor:latest
+```
+
+### docker compose
+
+```yaml
+services:
+  shellharbor:
+    image: ghcr.io/team-hgreat/shellharbor:latest
+    container_name: shellharbor
+    restart: unless-stopped
+    ports:
+      - "8559:8559"                    # web UI: https://<server>:8559
+    environment:
+      - SHELLHARBOR_IP=192.168.1.10    # your server's IP (goes into the certificate), optional
+      - SHELLHARBOR_HOST=192.168.1.10  # first server entry: address, optional
+      - SHELLHARBOR_USER=yourname      # first server entry: user, optional
+    volumes:
+      - ./shellharbor-data:/data       # SSH key, servers, buttons, password – keep this folder
+      - ./shellharbor-certs:/certs     # certificate (created on first start)
+```
+
+```
+docker compose up -d
+```
+
+Then open `https://<your-server>:8559` and accept the certificate warning once.
+
+**Password:** on the first visit ShellHarbor asks whether the web UI should be protected by a password. You can set, change or remove it later under *Einstellungen › Zugang*. Without a password, anyone who can reach the page in your network gets a terminal on your server – a password is recommended. You can also set it up front with `SHELLHARBOR_PASSWORD`.
+
+**First connection:** *Einstellungen › Schlüssel › Übertragen* installs ShellHarbor's key on your server with your password, then *Verbinden*.
+
+### Folders
+
+| Path in the container | What it is |
+|---|---|
+| `/data` | SSH key (`id_ed25519`), servers, buttons, known host keys (`config.json`) and the web password (`web-auth.json`). **Keep this folder** and treat it like an SSH key. |
+| `/certs` | HTTPS certificate. Use your own by putting `shellharbor.crt` and `shellharbor.key` here. |
+
+Behind a reverse proxy that already does HTTPS, set `SHELLHARBOR_HTTP=1`.
+
+### Update
+
+```
+docker compose pull && docker compose up -d
+```
+
+Or let [Watchtower](https://containrrr.dev/watchtower/) do it automatically.
+
+## Desktop app
+
+| File | |
+|---|---|
+| `ShellHarbor-Setup-<version>.exe` | Windows installer, updates automatically |
+| `ShellHarbor-Portable-<version>.exe` | Windows, no installation (data next to the .exe) |
+| `ShellHarbor-<version>-x86_64.AppImage` | Linux, updates automatically (`chmod +x`, then start) |
+| `shellharbor_<version>_amd64.deb` | Debian / Ubuntu package |
+
+The app is not code-signed, so Windows SmartScreen may warn on the first start (*More info → Run anyway*).
+The desktop app and the web version each have their own SSH key – install each one once.
+
+© 2026 Team HGreat · team.hgreat@icloud.com
