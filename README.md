@@ -1,7 +1,7 @@
 # HGreat's ShellHarbor
 
 SSH terminal for your server – with one-click buttons for the commands you need all the time.
-User interface in German.
+User interface in English, German, Spanish, French and Italian.
 
 - **Terminal in tabs** – several sessions at once, copy & paste (Ctrl+Shift+C/V, right click)
 - **Shortcut buttons** – system updates (`apt update`, `upgrade`, list, clean up), Docker (containers, stats, logs, restart, disk usage, prune), status (disk space, memory, uptime/load, processes, temperatures, error log), reboot / shutdown
