@@ -33,7 +33,9 @@ services:
     restart: unless-stopped
     ports:
       - "8559:8559"                    # web UI: https://<server>:8559
+      - "8561-8564:8561-8564"          # optional: show http apps (Homepage, Uptime Kuma …) embedded
     environment:
+      - SHELLHARBOR_EMBED_PORTS=8561-8564  # optional, same ports as above (host port = container port)
       - SHELLHARBOR_IP=192.168.1.10    # your server's IP (goes into the certificate), optional
       - SHELLHARBOR_HOST=192.168.1.10  # first server entry: address, optional
       - SHELLHARBOR_USER=yourname      # first server entry: user, optional
@@ -60,6 +62,13 @@ Then open `https://<your-server>:8559` and accept the certificate warning once.
 | `/certs` | HTTPS certificate. Use your own by putting `shellharbor.crt` and `shellharbor.key` here. |
 
 Behind a reverse proxy that already does HTTPS, set `SHELLHARBOR_HTTP=1`.
+
+### Apps and Docker Compose (since 1.2.0)
+
+- **Apps** (left bar): links to all web interfaces on your server. *Einstellungen › Apps › Vom Server einlesen* finds running Docker apps and open web ports. Apps marked *Einbetten* open right inside ShellHarbor as a tab (e.g. Homepage, Uptime Kuma).
+  The HTTPS web UI may not show plain-http pages in a frame, so ShellHarbor forwards each embedded http app through its own HTTPS port (`SHELLHARBOR_EMBED_PORTS`, one port per embedded app, only for signed-in users). The desktop app needs nothing extra.
+- **Docker Compose**: lists all compose projects; *Aktualisieren* runs `pull` + `up -d` in the terminal, *Bearbeiten* edits the compose file (checked with `docker compose config` before saving, a backup is kept next to it).
+- **Copy & paste** in the terminal: selecting copies, Ctrl+C copies a selection (otherwise interrupts), Ctrl+V pastes, right-click opens a menu.
 
 ### Update
 
