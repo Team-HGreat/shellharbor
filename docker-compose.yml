@@ -5,7 +5,9 @@ services:
     restart: unless-stopped
     ports:
       - "8559:8559"                  # https://<server>:8559 (Zertifikatswarnung einmal bestätigen)
+      - "8561-8564:8561-8564"        # optional: http-Apps (Homepage, Uptime Kuma …) eingebettet anzeigen
     environment:
+      - SHELLHARBOR_EMBED_PORTS=8561-8564  # optional, gleiche Ports wie oben
       - SHELLHARBOR_IP=192.168.1.10  # IP deines Servers (kommt ins Zertifikat), optional
       - SHELLHARBOR_HOST=192.168.1.10   # erster Server-Eintrag (Adresse), optional
       - SHELLHARBOR_USER=deinname       # erster Server-Eintrag (Benutzer), optional
