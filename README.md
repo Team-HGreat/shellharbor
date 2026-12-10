@@ -50,7 +50,8 @@ docker compose up -d
 
 Then open `https://<your-server>:8559` and accept the certificate warning once.
 
-**Password:** on the first visit ShellHarbor asks whether the web UI should be protected by a password. You can set, change or remove it later under *Einstellungen › Zugang*. Without a password, anyone who can reach the page in your network gets a terminal on your server – a password is recommended. You can also set it up front with `SHELLHARBOR_PASSWORD`.
+**Password:** the web UI is always protected by a password. On the first start (no password set yet) the container prints a one-time setup code to its log – `docker logs shellharbor`. Sign in with this code, then choose your password (at least 8 characters). You can change it later under *Einstellungen › Zugang*. You can also set it up front with `SHELLHARBOR_PASSWORD`.
+Running without a password is only possible with `SHELLHARBOR_ALLOW_NO_PASSWORD=1` (e.g. behind your own reverse proxy with sign-in) – without it, anyone who can reach the page gets a terminal on your server.
 
 **First connection:** *Einstellungen › Schlüssel › Übertragen* installs ShellHarbor's key on your server with your password, then *Verbinden*.
 
