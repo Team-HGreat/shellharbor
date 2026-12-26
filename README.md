@@ -8,6 +8,10 @@ User interface in English, German, Spanish, French and Italian.
 - **Your own buttons** – any command; `{?Name}` in a command asks for a value on click (safely quoted), optional confirmation before running
 - **SSH key login** – ShellHarbor creates its own ed25519 key and installs it on your server once with your password (the password is never stored)
 - **Host key check** – the server fingerprint is confirmed once and remembered; you get a warning if it ever changes
+- **Files (SFTP)** – browse, upload by drag & drop, download (folders as `.tar.gz`), rename, delete and edit text files right on the server
+- **Server load** – live CPU, memory and disk usage of all your servers side by side
+- **Several servers** – run one command on many servers at once and see the output per server
+- **Search & save** – search the terminal history (Ctrl+Shift+F) and save a session as a text file
 - `sudo` asks for your password right in the terminal – nothing is stored
 
 Part of the TuneHarbor family.
